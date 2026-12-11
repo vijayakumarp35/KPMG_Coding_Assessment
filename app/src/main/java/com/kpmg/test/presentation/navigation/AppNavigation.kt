@@ -14,6 +14,7 @@ import com.kpmg.test.data.repository.CustomerRepositoryImpl
 import com.kpmg.test.domain.usecase.GetCustomerUseCase
 import com.kpmg.test.presentation.home.HomeViewModel
 import com.kpmg.test.presentation.home.HomeViewModelFactory
+import com.kpmg.test.presentation.main.MainScreen
 
 @Composable
 fun AppNavigation() {
@@ -49,6 +50,7 @@ fun AppNavigation() {
             )
         }
 
+
         composable(AppRoute.Home.route) {
 
             val homeViewModel: HomeViewModel = viewModel(
@@ -61,7 +63,7 @@ fun AppNavigation() {
                 }
             )
 
-            HomeScreen(
+            MainScreen(
                 viewModel = homeViewModel,
                 onLogout = {
                     navController.navigate(AppRoute.Login.route) {
@@ -72,5 +74,6 @@ fun AppNavigation() {
                 }
             )
         }
+
     }
 }

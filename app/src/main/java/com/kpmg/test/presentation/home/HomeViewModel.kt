@@ -27,8 +27,19 @@ class HomeViewModel(
 
     fun onIntent(intent: HomeIntent) {
         when (intent) {
-            HomeIntent.LoadCustomer,
-            HomeIntent.Retry -> loadCustomer()
+            HomeIntent.LoadCustomer -> {
+                if (!_uiState.value.isLoading &&
+                    _uiState.value.customer == null
+                ) {
+                    loadCustomer()
+                }
+            }
+
+            HomeIntent.Retry -> {
+                if (!_uiState.value.isLoading) {
+                    loadCustomer()
+                }
+            }
         }
     }
 
