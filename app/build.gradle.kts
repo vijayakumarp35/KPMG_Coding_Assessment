@@ -41,6 +41,17 @@ android {
 
 dependencies {
 
+    // Retrofit API
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
+
+// Kotlin Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+
+// Lifecycle and ViewModel
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
