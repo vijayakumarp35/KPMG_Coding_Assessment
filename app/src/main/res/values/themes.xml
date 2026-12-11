@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.MyApplication" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.MyBank"
+        parent="android:style/Theme.Material.Light.NoActionBar">
+
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#071D3A</item>
+        <item name="android:navigationBarColor">#071D3A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+
+    </style>
+
+    <style name="Theme.MyBank.Starting"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">#071D3A</item>
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/ic_mybank_logo
+        </item>
+        <item name="postSplashScreenTheme">
+            @style/Theme.MyBank
+        </item>
+
+    </style>
+
 </resources>

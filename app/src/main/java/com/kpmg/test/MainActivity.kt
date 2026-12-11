@@ -3,45 +3,44 @@ package com.kpmg.test
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.kpmg.test.ui.theme.MyApplicationTheme
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.kpmg.test.presentation.navigation.AppNavigation
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        installSplashScreen()
+
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+        android.util.Log.d("API_TEST", "MainActivity started")
+        testApi()
+
         setContent {
-            MyApplicationTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            AppNavigation()
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+private fun testApi() {
+    kotlinx.coroutines.CoroutineScope(
+        kotlinx.coroutines.Dispatchers.IO
+    ).launch {
+        try {
+            val users = com.kpmg.test.data.remote.ApiClient.customerApi.getUsers()
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MyApplicationTheme {
-        Greeting("Android")
+            android.util.Log.d(
+                "API_TEST",
+                "SUCCESS: ${users.firstOrNull()}"
+            )
+        } catch (e: Exception) {
+            android.util.Log.e(
+                "API_TEST",
+                "FAILED: ${e.message}",
+                e
+            )
+        }
     }
 }
