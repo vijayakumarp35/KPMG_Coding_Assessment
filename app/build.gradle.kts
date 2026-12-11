@@ -41,14 +41,13 @@ android {
 
 dependencies {
 
-    // Retrofit API
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
 
-// Kotlin Coroutines
     implementation(libs.kotlinx.coroutines.android)
-
-// Lifecycle and ViewModel
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
 
